@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Quote | Bo-Duc Transport Inc.</title>
+    <meta name="description" content="Request a quote for your grain and bulk transport needs in Quebec. Bo-Duc Transport — since 1974.">
+    <link rel="icon" href="../../images/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { gold: '#D4A017', forestgreen: '#2D5016', cream: '#F5F0E8' } } }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/en/" class="flex items-center space-x-3">
+                <img src="../../images/logo_4.png" alt="Bo-Duc Transport" class="h-12 w-auto">
+                <span class="text-lg font-bold text-forestgreen hidden sm:inline">Bo-Duc Transport</span>
+            </a>
+            <div class="flex items-center space-x-3">
+                <a href="/soumission/" class="text-sm font-semibold text-gray-500 hover:text-gray-800 border border-gray-300 px-3 py-1 rounded">FR</a>
+                <a href="/login/en/" class="bg-gold text-white px-4 py-2 rounded font-semibold hover:bg-yellow-600 transition-colors text-sm">Client Portal</a>
+                <a href="tel:+18778974068" class="bg-forestgreen text-white px-4 py-2 rounded font-semibold hover:bg-green-800 transition-colors text-sm hidden sm:inline-block">(877) 897-4068</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-forestgreen text-white py-16">
+        <div class="max-w-3xl mx-auto px-4 text-center fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Request a Quote</h1>
+            <p class="text-lg text-gray-200">Describe your needs and we'll contact you within 24 hours with a detailed quote.</p>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="max-w-3xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-xl shadow-lg p-8 md:p-10 fade-in">
+
+            <!-- Success message (hidden) -->
+            <div id="success-msg" class="hidden bg-green-50 border border-green-200 text-green-700 px-6 py-4 rounded-lg mb-6">
+                <p class="font-semibold text-lg mb-1">Request submitted successfully!</p>
+                <p>We'll contact you within 24 hours. For urgent needs, call <a href="tel:+18778974068" class="underline font-semibold">(877) 897-4068</a>.</p>
+            </div>
+
+            <form id="quote-form" onsubmit="return handleSubmit(event)" class="space-y-6">
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">Your Information</h2>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                            <input type="text" required placeholder="John Smith" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Company</label>
+                            <input type="text" placeholder="Smith Farms Inc." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+                            <input type="tel" required placeholder="(450) 555-1234" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                            <input type="email" required placeholder="your@email.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Details -->
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">Transport Details</h2>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Service Type *</label>
+                            <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none bg-white">
+                                <option value="">Select a service</option>
+                                <option>Grain Transport</option>
+                                <option>Dump Transport</option>
+                                <option>Tank Transport</option>
+                                <option>Bulk Transport</option>
+                                <option>CPB Transport</option>
+                                <option>Emergency Service</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Cargo Type</label>
+                            <input type="text" placeholder="Corn, soy, gravel, etc." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Pickup Location</label>
+                            <input type="text" placeholder="Address or city" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Delivery Location</label>
+                            <input type="text" placeholder="Address or city" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Estimated Quantity</label>
+                            <input type="text" placeholder="E.g.: 30 tons, 2 trips" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Desired Date</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">Additional Information</h2>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Additional Details</label>
+                        <textarea rows="4" placeholder="Describe your needs: frequency, special requirements, preferred schedule..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none resize-y"></textarea>
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">How did you find us?</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none bg-white">
+                            <option value="">Select</option>
+                            <option>Google Search</option>
+                            <option>Referral</option>
+                            <option>Social Media</option>
+                            <option>Directory</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-gold text-white py-4 rounded-lg font-bold text-lg hover:bg-yellow-600 transition-colors">
+                        Submit Request
+                    </button>
+                    <p class="text-center text-sm text-gray-500 mt-3">We respond within 24 business hours.</p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Contact alternative -->
+        <div class="text-center mt-8 text-gray-500">
+            <p>Need an immediate response?</p>
+            <a href="tel:+18778974068" class="text-forestgreen font-bold text-lg hover:underline">(877) 897-4068</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-sm">
+            <p>© 2024 Bo-Duc Transport Inc.</p>
+            <a href="/en/" class="hover:text-white transition-colors mt-2 sm:mt-0">← Back to site</a>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('quote-form').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return false;
+        }
+    </script>
+</body>
+</html>

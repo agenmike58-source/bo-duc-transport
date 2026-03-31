@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD Connect™ — Connexion | Bo-Duc Transport</title>
+    <meta name="description" content="Accédez à votre espace client BD Connect™. Suivi en temps réel, paiement en ligne, gestion des demandes.">
+    <link rel="icon" href="../images/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4A017',
+                        forestgreen: '#2D5016',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        .fade-in-delay { animation: fadeIn 0.6s ease-out 0.2s both; }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <div class="min-h-screen flex">
+        <!-- Left Panel - Branding -->
+        <div class="hidden lg:flex lg:w-3/5 relative">
+            <img src="../images/photo_portal_dashboard.png" alt="BD Connect" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-br from-forestgreen/90 to-gray-900/90"></div>
+            <div class="relative z-10 flex flex-col justify-between p-12 w-full">
+                <div>
+                    <a href="/fr/">
+                        <img src="../images/logo_4.png" alt="Bo-Duc Transport" class="h-14 w-auto">
+                    </a>
+                </div>
+                <div class="max-w-lg">
+                    <h1 class="text-5xl font-bold text-white mb-4">BD Connect<span class="text-gold">™</span></h1>
+                    <p class="text-xl text-gray-200 mb-10">Votre portail de gestion client</p>
+                    <div class="space-y-5">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-gold/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <p class="text-gray-200">Suivi en temps réel de vos livraisons</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-gold/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                            </div>
+                            <p class="text-gray-200">Paiement en ligne sécurisé</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-gold/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </div>
+                            <p class="text-gray-200">Gestion simplifiée des demandes</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-gold/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            </div>
+                            <p class="text-gray-200">Alertes et notifications automatiques</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm">© 2024 Bo-Duc Transport Inc.</p>
+            </div>
+        </div>
+
+        <!-- Right Panel - Login Form -->
+        <div class="w-full lg:w-2/5 flex flex-col">
+            <!-- Top bar -->
+            <div class="flex justify-between items-center p-6">
+                <a href="/fr/" class="lg:hidden">
+                    <img src="../images/logo_4.png" alt="Bo-Duc Transport" class="h-10 w-auto">
+                </a>
+                <a href="/login/en/" class="text-sm font-semibold text-gray-500 hover:text-gray-800 border border-gray-300 px-3 py-1 rounded transition-colors ml-auto">EN</a>
+            </div>
+
+            <!-- Form -->
+            <div class="flex-1 flex items-center justify-center px-8 sm:px-12">
+                <div class="w-full max-w-sm fade-in">
+                    <div class="lg:hidden text-center mb-8">
+                        <h1 class="text-3xl font-bold text-forestgreen">BD Connect<span class="text-gold">™</span></h1>
+                        <p class="text-gray-500 mt-1">Votre portail de gestion client</p>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-gray-900 mb-1">Connexion</h2>
+                    <p class="text-gray-500 mb-8">Entrez vos identifiants pour accéder à votre espace.</p>
+
+                    <!-- Error message (hidden by default) -->
+                    <div id="error-msg" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 text-sm">
+                        Identifiants invalides. Veuillez réessayer ou contactez le support au <a href="tel:+18778974068" class="font-semibold underline">(877) 897-4068</a>
+                    </div>
+
+                    <form id="login-form" class="space-y-5" onsubmit="return handleLogin(event)">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Courriel</label>
+                            <input type="email" id="email" required placeholder="votre@courriel.com"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all text-gray-900">
+                        </div>
+
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+                            <div class="relative">
+                                <input type="password" id="password" required placeholder="••••••••"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-all text-gray-900 pr-12">
+                                <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                    <svg id="eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <svg id="eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 text-gold border-gray-300 rounded focus:ring-gold">
+                                <span class="text-sm text-gray-600">Se souvenir de moi</span>
+                            </label>
+                            <a href="/login/reset/" class="text-sm text-gold hover:text-yellow-700 font-medium">Mot de passe oublié?</a>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-gold text-white py-3 rounded-lg font-semibold hover:bg-yellow-600 transition-colors text-lg">
+                            Se connecter
+                        </button>
+                    </form>
+
+                    <div class="mt-8 pt-8 border-t border-gray-200 text-center">
+                        <p class="text-gray-500 text-sm mb-3">Pas encore client?</p>
+                        <a href="/soumission" class="inline-block w-full border-2 border-forestgreen text-forestgreen py-3 rounded-lg font-semibold hover:bg-forestgreen hover:text-white transition-colors text-center">
+                            Demander un accès
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-6 text-center text-sm text-gray-400">
+                <a href="/fr/" class="hover:text-gray-600 transition-colors">← Retour au site</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const pw = document.getElementById('password');
+            const eyeOpen = document.getElementById('eye-open');
+            const eyeClosed = document.getElementById('eye-closed');
+            if (pw.type === 'password') {
+                pw.type = 'text';
+                eyeOpen.classList.add('hidden');
+                eyeClosed.classList.remove('hidden');
+            } else {
+                pw.type = 'password';
+                eyeOpen.classList.remove('hidden');
+                eyeClosed.classList.add('hidden');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const error = document.getElementById('error-msg');
+
+            email.classList.add('border-red-400');
+            password.classList.add('border-red-400');
+            error.classList.remove('hidden');
+
+            setTimeout(() => {
+                email.classList.remove('border-red-400');
+                password.classList.remove('border-red-400');
+            }, 3000);
+
+            return false;
+        }
+    </script>
+</body>
+</html>
